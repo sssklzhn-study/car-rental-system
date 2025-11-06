@@ -1,0 +1,405 @@
+/* Footer.css - Modern Professional Design */
+
+.footer-elitedrive {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: white;
+  margin-top: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-elitedrive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.footer-elitedrive::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+.py-5 {
+  padding-top: 4rem !important;
+  padding-bottom: 3rem !important;
+}
+
+/* Brand Section */
+.footer-brand-elitedrive {
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.footer-brand-elitedrive + p {
+  color: #cbd5e1;
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+/* Social Links */
+.social-links-elitedrive {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.social-links-elitedrive span {
+  color: #94a3b8 !important;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-links-elitedrive span:hover {
+  color: #3b82f6 !important;
+  background: rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Links Sections */
+.footer-links-section {
+  color: #f8fafc !important;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.footer-links-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+}
+
+.footer-links-section ul {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links-section ul li {
+  margin-bottom: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.footer-links-section ul li:hover {
+  transform: translateX(8px);
+}
+
+.footer-links-section ul li span {
+  color: #94a3b8 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  display: block;
+  padding: 0.5rem 0;
+  border-radius: 8px;
+}
+
+.footer-links-section ul li span:hover {
+  color: #3b82f6 !important;
+  background: rgba(59, 130, 246, 0.05);
+  padding-left: 0.75rem;
+}
+
+/* Contact Information */
+.footer-contact-info {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-contact-info li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  color: #94a3b8;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-contact-info li:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.footer-contact-info li:before {
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  margin-top: 0.1rem;
+}
+
+/* Divider */
+.footer-divider-elitedrive {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  margin: 3rem 0 2rem 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+  border: none;
+}
+
+/* Footer Bottom */
+.footer-bottom-elitedrive {
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.footer-links-elitedrive {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.footer-links-elitedrive span {
+  color: #94a3b8 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+.footer-links-elitedrive span:hover {
+  color: #3b82f6 !important;
+  background: rgba(59, 130, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Grid Layout Improvements */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.col-lg-4,
+.col-lg-2,
+.col-lg-3,
+.col-md-6 {
+  position: relative;
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.mb-4 {
+  margin-bottom: 2rem !important;
+}
+
+.mb-2 {
+  margin-bottom: 0.75rem !important;
+}
+
+.me-3 {
+  margin-right: 1rem !important;
+}
+
+.text-light {
+  color: #f8fafc !important;
+}
+
+.text-decoration-none {
+  text-decoration: none !important;
+}
+
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
+.align-items-center {
+  align-items: center !important;
+}
+
+.text-md-end {
+  text-align: right !important;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+@media (min-width: 992px) {
+  .col-lg-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+  
+  .col-lg-2 {
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+  }
+  
+  .col-lg-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+  
+  .col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .py-5 {
+    padding-top: 3rem !important;
+    padding-bottom: 2rem !important;
+  }
+  
+  .footer-links-elitedrive {
+    justify-content: flex-start;
+    margin-top: 1rem;
+  }
+  
+  .text-md-end {
+    text-align: left !important;
+  }
+  
+  .social-links-elitedrive {
+    justify-content: flex-start;
+  }
+  
+  .footer-links-section ul li:hover {
+    transform: none;
+  }
+  
+  .footer-contact-info li:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  .footer-brand-elitedrive {
+    font-size: 1.3rem;
+  }
+  
+  .social-links-elitedrive {
+    gap: 1rem;
+  }
+  
+  .social-links-elitedrive span {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .footer-links-elitedrive {
+    gap: 1rem;
+  }
+  
+  .footer-links-elitedrive span {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Animation for elements */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer-elitedrive .row > div {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.footer-elitedrive .row > div:nth-child(1) { animation-delay: 0.1s; }
+.footer-elitedrive .row > div:nth-child(2) { animation-delay: 0.2s; }
+.footer-elitedrive .row > div:nth-child(3) { animation-delay: 0.3s; }
+.footer-elitedrive .row > div:nth-child(4) { animation-delay: 0.4s; }
+
+/* Enhanced hover effects for better interactivity */
+.footer-links-section ul li span,
+.footer-links-elitedrive span,
+.social-links-elitedrive span {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-links-section ul li span::before,
+.footer-links-elitedrive span::before,
+.social-links-elitedrive span::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.footer-links-section ul li span:hover::before,
+.footer-links-elitedrive span:hover::before,
+.social-links-elitedrive span:hover::before {
+  left: 100%;
+}
+
+/* Print styles */
+@media print {
+  .footer-elitedrive {
+    background: #1e293b !important;
+    color: black !important;
+  }
+  
+  .social-links-elitedrive,
+  .footer-links-elitedrive {
+    display: none;
+  }
+}

@@ -1,0 +1,804 @@
+/* Rental Management Modern Styles - EliteDrive Design */
+.rental-management-modern {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Loading State */
+.rental-management-loading-modern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.rental-loading-spinner-modern {
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid #f1f5f9;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: rental-spin-modern 1s linear infinite;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes rental-spin-modern {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Header Section */
+.rental-management-header-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  padding: 3rem 2.5rem;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  border-radius: 24px;
+  color: white;
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.rental-management-header-modern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.03)"><polygon points="0,0 1000,100 0,100"/></svg>');
+  background-size: cover;
+}
+
+.rental-header-content-modern h1 {
+  margin: 0;
+  font-size: 2.75rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+.rental-header-content-modern p {
+  margin: 0.75rem 0 0 0;
+  font-size: 1.2rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.rental-refresh-btn-modern {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 2;
+}
+
+.rental-refresh-btn-modern:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+}
+
+.rental-btn-icon-modern {
+  font-size: 1.2rem;
+}
+
+/* Statistics Grid */
+.rental-stats-grid-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.rental-stat-card-modern {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #f1f5f9;
+  position: relative;
+  overflow: hidden;
+}
+
+.rental-stat-card-modern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.rental-stat-card-modern:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.rental-stat-total-modern::before {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.rental-stat-active-modern::before {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.rental-stat-completed-modern::before {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.rental-stat-revenue-modern::before {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.rental-stat-icon-modern {
+  width: 70px;
+  height: 70px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.rental-stat-total-modern .rental-stat-icon-modern {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+}
+
+.rental-stat-active-modern .rental-stat-icon-modern {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.rental-stat-completed-modern .rental-stat-icon-modern {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.rental-stat-revenue-modern .rental-stat-icon-modern {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.rental-stat-content-modern {
+  flex: 1;
+}
+
+.rental-stat-number-modern {
+  margin: 0 0 0.5rem 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1;
+}
+
+.rental-stat-label-modern {
+  margin: 0 0 0.5rem 0;
+  color: #64748b;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.rental-stat-trend-modern {
+  font-size: 0.85rem;
+}
+
+.rental-trend-up-modern {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.rental-trend-down-modern {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.rental-trend-neutral-modern {
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Controls Section */
+.rental-controls-section-modern {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+  border: 1px solid #f1f5f9;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rental-search-box-modern {
+  position: relative;
+  flex: 1;
+  min-width: 300px;
+}
+
+.rental-search-input-modern {
+  width: 100%;
+  padding: 1rem 3rem 1rem 1.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f8fafc;
+}
+
+.rental-search-input-modern:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  background: white;
+}
+
+.rental-search-icon-modern {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+.rental-filter-controls-modern {
+  display: flex;
+  gap: 1rem;
+}
+
+.rental-filter-select-modern,
+.rental-sort-select-modern {
+  padding: 1rem 1.25rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #475569;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-width: 160px;
+}
+
+.rental-filter-select-modern:focus,
+.rental-sort-select-modern:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Modal Styles */
+.rental-modal-overlay-modern {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  backdrop-filter: blur(8px);
+}
+
+.rental-modal-content-modern {
+  background: white;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.2);
+  border: 1px solid #f1f5f9;
+}
+
+.rental-modal-header-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 24px 24px 0 0;
+}
+
+.rental-modal-header-modern h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.rental-close-btn-modern {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.rental-close-btn-modern:hover {
+  background: #f1f5f9;
+  color: #ef4444;
+}
+
+.rental-details-content-modern {
+  padding: 2.5rem;
+}
+
+.rental-details-grid-modern {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.rental-detail-section-modern h4 {
+  margin: 0 0 1rem 0;
+  color: #1e293b;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.rental-detail-item-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.rental-detail-label-modern {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.rental-detail-value-modern {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.rental-detail-value-modern.rental-price-modern {
+  color: #10b981;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.rental-modal-actions-modern {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* Button Styles */
+.rental-btn-modern {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 120px;
+}
+
+.rental-btn-primary-modern {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+}
+
+.rental-btn-primary-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+}
+
+.rental-btn-success-modern {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+}
+
+.rental-btn-success-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+}
+
+.rental-btn-danger-modern {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+}
+
+.rental-btn-danger-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+}
+
+.rental-btn-secondary-modern {
+  background: #64748b;
+  color: white;
+}
+
+.rental-btn-secondary-modern:hover {
+  background: #475569;
+  transform: translateY(-2px);
+}
+
+.rental-btn-outline-modern {
+  background: transparent;
+  border: 2px solid #e2e8f0;
+  color: #475569;
+}
+
+.rental-btn-outline-modern:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+  transform: translateY(-2px);
+}
+
+/* Status Badges */
+.rental-status-badge-modern {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rental-status-active-modern {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.rental-status-completed-modern {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.rental-status-cancelled-modern {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.rental-status-unknown-modern {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+}
+
+.rental-status-icon-modern {
+  font-size: 0.7rem;
+}
+
+/* Rental Grid Section */
+.rental-grid-section-modern {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+}
+
+.rental-section-header-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.rental-section-header-modern h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.rental-badge-modern {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Rental Cards Grid */
+.rental-grid-container-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.rental-card-modern {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+}
+
+.rental-card-modern:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.rental-card-header-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.rental-id-modern {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 1.1rem;
+}
+
+.rental-card-body-modern {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rental-info-section-modern {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rental-info-item-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.rental-info-label-modern {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.rental-info-value-modern {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.rental-price-section-modern {
+  text-align: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 12px;
+  border: 1px solid #e0f2fe;
+}
+
+.rental-total-price-modern {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #10b981;
+  margin-bottom: 0.25rem;
+}
+
+.rental-price-label-modern {
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.rental-card-actions-modern {
+  padding: 1.5rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: #f8fafc;
+}
+
+.rental-view-btn-modern {
+  flex: 1;
+}
+
+.rental-action-buttons-modern {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.rental-complete-btn-modern,
+.rental-cancel-btn-modern {
+  padding: 0.75rem;
+  min-width: auto;
+  width: 50px;
+  height: 50px;
+}
+
+/* Empty State */
+.rental-empty-state-modern {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  margin: 2rem;
+}
+
+.rental-empty-icon-modern {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.6;
+}
+
+.rental-empty-state-modern h3 {
+  color: #1e293b;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.rental-empty-state-modern p {
+  color: #64748b;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .rental-grid-container-modern {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .rental-management-modern {
+    padding: 1rem;
+  }
+  
+  .rental-management-header-modern {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  
+  .rental-header-content-modern h1 {
+    font-size: 2rem;
+  }
+  
+  .rental-controls-section-modern {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .rental-search-box-modern {
+    min-width: 100%;
+  }
+  
+  .rental-filter-controls-modern {
+    width: 100%;
+  }
+  
+  .rental-filter-select-modern,
+  .rental-sort-select-modern {
+    flex: 1;
+  }
+  
+  .rental-grid-container-modern {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  
+  .rental-stats-grid-modern {
+    grid-template-columns: 1fr;
+  }
+  
+  .rental-modal-actions-modern {
+    flex-direction: column;
+  }
+  
+  .rental-card-actions-modern {
+    flex-direction: column;
+  }
+  
+  .rental-action-buttons-modern {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .rental-complete-btn-modern,
+  .rental-cancel-btn-modern {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .rental-management-header-modern {
+    padding: 1.5rem 1rem;
+  }
+  
+  .rental-header-content-modern h1 {
+    font-size: 1.75rem;
+  }
+  
+  .rental-modal-content-modern {
+    margin: 0.5rem;
+  }
+  
+  .rental-modal-header-modern,
+  .rental-details-content-modern {
+    padding: 1.5rem;
+  }
+  
+  .rental-detail-item-modern {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

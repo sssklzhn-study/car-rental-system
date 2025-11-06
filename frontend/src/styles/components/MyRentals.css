@@ -1,0 +1,1044 @@
+.myrentals-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  min-height: 100vh;
+}
+
+/* Header */
+.myrentals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 3rem 2.5rem;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  border-radius: 24px;
+  color: white;
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.myrentals-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.myrentals-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+}
+
+.myrentals-header-content h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+.myrentals-header-content p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Stats */
+.myrentals-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.myrentals-stat-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.myrentals-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+}
+
+.myrentals-stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.myrentals-stat-icon {
+  font-size: 2.5rem;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 16px;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.myrentals-stat-card:hover .myrentals-stat-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.myrentals-stat-info h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1;
+}
+
+.myrentals-stat-info span {
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Tabs */
+.myrentals-tabs {
+  display: flex;
+  background: white;
+  padding: 0.75rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2.5rem;
+  overflow-x: auto;
+  border: 1px solid #f1f5f9;
+}
+
+.myrentals-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border: none;
+  background: transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  font-weight: 600;
+  color: #64748b;
+  position: relative;
+  overflow: hidden;
+}
+
+.myrentals-tab::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.myrentals-tab:hover::before {
+  left: 100%;
+}
+
+.myrentals-tab.myrentals-active {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+.myrentals-tab-count {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.4rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-width: 30px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.myrentals-tab:not(.myrentals-active) .myrentals-tab-count {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.myrentals-tab.myrentals-active .myrentals-tab-count {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+/* Rentals Grid */
+.myrentals-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Rental Card */
+.myrentals-card {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.myrentals-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.myrentals-card:hover::before {
+  transform: scaleX(1);
+}
+
+.myrentals-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15);
+}
+
+.myrentals-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.myrentals-car-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.myrentals-car-image {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 20px;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+  overflow: hidden;
+}
+
+.myrentals-car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.myrentals-card:hover .myrentals-car-image {
+  transform: scale(1.1) rotate(5deg);
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+}
+
+.myrentals-car-details h4 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.myrentals-car-type {
+  color: #64748b;
+  margin: 0.5rem 0 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.myrentals-status-badge {
+  padding: 0.75rem 1.5rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.myrentals-status-badge.myrentals-active {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  color: #065f46;
+  border-color: #10b981;
+}
+
+.myrentals-status-badge.myrentals-ending-soon {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border-color: #f59e0b;
+  animation: myrentals-pulse 2s infinite;
+}
+
+.myrentals-status-badge.myrentals-ending-today {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  color: #991b1b;
+  border-color: #ef4444;
+  animation: myrentals-pulse 1s infinite;
+}
+
+.myrentals-status-badge.myrentals-completed {
+  background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+  color: #1e40af;
+  border-color: #3b82f6;
+}
+
+.myrentals-status-badge.myrentals-upcoming {
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  color: #374151;
+  border-color: #9ca3af;
+}
+
+.myrentals-card-details {
+  margin-bottom: 2rem;
+}
+
+.myrentals-detail-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.myrentals-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+}
+
+.myrentals-card:hover .myrentals-detail-item {
+  background: #f1f5f9;
+  transform: translateY(-2px);
+}
+
+.myrentals-label {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.myrentals-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.myrentals-value.myrentals-price {
+  color: #059669;
+  font-size: 1.3rem;
+  background: linear-gradient(135deg, #059669, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.myrentals-card-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.myrentals-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.myrentals-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.myrentals-btn:hover::before {
+  left: 100%;
+}
+
+.myrentals-btn-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+}
+
+.myrentals-btn-primary:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.4);
+}
+
+.myrentals-btn-outline {
+  background: transparent;
+  border: 2px solid #3b82f6;
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.myrentals-btn-outline:hover {
+  background: #3b82f6;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+}
+
+.myrentals-btn-text {
+  background: transparent;
+  color: #64748b;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+}
+
+.myrentals-btn-text:hover {
+  color: #374151;
+  background: #f8fafc;
+  transform: translateY(-2px);
+}
+
+/* Extension Panel */
+.myrentals-extension-panel {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 20px;
+  border-left: 6px solid #3b82f6;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  animation: myrentals-slideDown 0.4s ease;
+}
+
+.myrentals-extension-header {
+  margin-bottom: 2rem;
+}
+
+.myrentals-extension-header h5 {
+  margin: 0 0 0.5rem 0;
+  color: #1e293b;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.myrentals-extension-header p {
+  color: #64748b;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.myrentals-extension-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.myrentals-extension-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.myrentals-extension-option::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.myrentals-extension-option:hover::before {
+  left: 100%;
+}
+
+.myrentals-extension-option:hover {
+  border-color: #3b82f6;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.myrentals-extension-option.myrentals-selected {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+}
+
+.myrentals-extension-option .myrentals-days {
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.myrentals-extension-option .myrentals-price {
+  font-size: 1rem;
+  color: #059669;
+  font-weight: 600;
+}
+
+.myrentals-extension-summary {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  border: 1px solid #f1f5f9;
+}
+
+.myrentals-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.myrentals-summary-item:last-child {
+  border-bottom: none;
+}
+
+.myrentals-summary-item.myrentals-total {
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+.myrentals-additional-price {
+  color: #059669;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.myrentals-extension-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+/* Modal Styles */
+.myrentals-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+  backdrop-filter: blur(8px);
+  animation: myrentals-fadeIn 0.3s ease;
+}
+
+.myrentals-modal-content {
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: myrentals-slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.myrentals-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.5rem 2.5rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.myrentals-modal-header h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.myrentals-close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.myrentals-close-btn:hover {
+  background: #f1f5f9;
+  color: #374151;
+}
+
+.myrentals-modal-body {
+  padding: 2.5rem;
+}
+
+.myrentals-car-info-section {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+  align-items: start;
+}
+
+.myrentals-car-image-large {
+  width: 100%;
+  height: 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.myrentals-car-image-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.myrentals-car-details-large h3 {
+  margin: 0 0 1.5rem 0;
+  color: #1e293b;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.myrentals-car-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.myrentals-spec-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.myrentals-spec-label {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.myrentals-spec-value {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.myrentals-spec-value.myrentals-price {
+  color: #059669;
+}
+
+.myrentals-rental-details-section {
+  margin-bottom: 2.5rem;
+}
+
+.myrentals-rental-details-section h4 {
+  margin: 0 0 1.5rem 0;
+  color: #1e293b;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.myrentals-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.myrentals-detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.myrentals-detail-label {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.myrentals-detail-value {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.myrentals-detail-value.myrentals-status-active { color: #059669; }
+.myrentals-detail-value.myrentals-status-ending-soon { color: #d97706; }
+.myrentals-detail-value.myrentals-status-ending-today { color: #dc2626; }
+.myrentals-detail-value.myrentals-status-completed { color: #3b82f6; }
+
+.myrentals-payment-section {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.myrentals-payment-section h4 {
+  margin: 0 0 1.5rem 0;
+  color: #1e293b;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.myrentals-payment-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.myrentals-payment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.myrentals-payment-item:last-child {
+  border-bottom: none;
+}
+
+.myrentals-payment-item.myrentals-total {
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #cbd5e1;
+}
+
+.myrentals-total-price {
+  color: #059669;
+  font-size: 1.4rem;
+}
+
+.myrentals-modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding: 2rem 2.5rem;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+  border-radius: 0 0 24px 24px;
+}
+
+/* No Rentals */
+.myrentals-empty {
+  text-align: center;
+  padding: 5rem 3rem;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+  border: 2px dashed #e2e8f0;
+}
+
+.myrentals-empty-icon {
+  font-size: 5rem;
+  margin-bottom: 2rem;
+  opacity: 0.6;
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem auto;
+}
+
+.myrentals-empty h3 {
+  color: #1e293b;
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.myrentals-empty p {
+  color: #64748b;
+  margin-bottom: 2.5rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Loading State */
+.myrentals-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem;
+  text-align: center;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+  margin: 2rem 0;
+}
+
+.myrentals-loading .myrentals-loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #f1f5f9;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  animation: myrentals-spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+}
+
+.myrentals-loading p {
+  color: #64748b;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes myrentals-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes myrentals-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes myrentals-slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes myrentals-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes myrentals-slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .myrentals-grid {
+    gap: 1.5rem;
+  }
+  
+  .myrentals-detail-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .myrentals-car-info-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .myrentals-car-image-large {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .myrentals-container {
+    padding: 1rem;
+  }
+  
+  .myrentals-header {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2.5rem 2rem;
+  }
+  
+  .myrentals-header-content h1 {
+    font-size: 2.2rem;
+  }
+  
+  .myrentals-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .myrentals-tabs {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .myrentals-card-header {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: stretch;
+    text-align: center;
+  }
+  
+  .myrentals-car-info {
+    justify-content: center;
+    flex-direction: column;
+  }
+  
+  .myrentals-detail-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .myrentals-card-actions {
+    justify-content: center;
+  }
+  
+  .myrentals-extension-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .myrentals-modal-content {
+    margin: 1rem;
+    max-height: calc(100vh - 2rem);
+  }
+  
+  .myrentals-modal-body {
+    padding: 1.5rem;
+  }
+  
+  .myrentals-car-specs-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .myrentals-details-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .myrentals-modal-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .myrentals-extension-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .myrentals-card-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .myrentals-btn {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .myrentals-card {
+    padding: 1.5rem;
+  }
+  
+  .myrentals-stat-card {
+    padding: 1.5rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .myrentals-extension-actions {
+    flex-direction: column;
+  }
+}
