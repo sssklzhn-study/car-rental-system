@@ -2,6 +2,7 @@ package com.example.carrentalsystem.repository;
 
 import com.example.carrentalsystem.model.Customer;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import java.util.List;
 import java.util.Optional;
 
 public interface CustomerRepository extends MongoRepository<Customer, String> {
@@ -10,5 +11,5 @@ public interface CustomerRepository extends MongoRepository<Customer, String> {
 
     Boolean existsByEmail(String email);
 
-    Optional<Customer> findByNameContainingIgnoreCase(String name);
+    List<Customer> findByNameContainingIgnoreCase(String name); // Осы жолды қосыңыз
 }

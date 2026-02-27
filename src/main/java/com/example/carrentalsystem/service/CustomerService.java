@@ -42,6 +42,11 @@ public class CustomerService {
         customer.setEmail(customerDetails.getEmail());
         customer.setPhone(customerDetails.getPhone());
 
+        // Update password only if provided
+        if (customerDetails.getPassword() != null && !customerDetails.getPassword().isEmpty()) {
+            customer.setPassword(customerDetails.getPassword());
+        }
+
         return customerRepository.save(customer);
     }
 
@@ -57,6 +62,7 @@ public class CustomerService {
     }
 
     public List<Customer> searchCustomersByName(String name) {
-        return List.of(); // Можно реализовать поиск по имени
+        // Дұрыс жол: репозиторийден іздеу
+        return customerRepository.findByNameContainingIgnoreCase(name);
     }
 }
