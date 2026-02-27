@@ -26,7 +26,7 @@ const Register = ({ onSwitchToLogin, onRegisterSuccess }) => {
     setError('');
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+      setError('Құпия сөздер сәйкес келмейді');
       setLoading(false);
       return;
     }
@@ -35,12 +35,12 @@ const Register = ({ onSwitchToLogin, onRegisterSuccess }) => {
       const customerData = {
         name: formData.name,
         email: formData.email,
-        phone: formData.phone
+        phone: formData.phone,
+        password: formData.password
       };
 
       await customerAPI.create(customerData);
       
-      // Reset form
       setFormData({
         name: '',
         email: '',
@@ -53,10 +53,10 @@ const Register = ({ onSwitchToLogin, onRegisterSuccess }) => {
         onRegisterSuccess();
       }
       
-      alert('Registration successful! Please sign in.');
+      alert('Тіркелу сәтті аяқталды! Кіру бетіне өтіңіз.');
       onSwitchToLogin();
     } catch (err) {
-      setError('Registration failed: ' + (err.response?.data || err.message));
+      setError('Тіркелу сәтсіз аяқталды: ' + (err.response?.data?.message || err.message));
     } finally {
       setLoading(false);
     }
@@ -66,11 +66,13 @@ const Register = ({ onSwitchToLogin, onRegisterSuccess }) => {
     <div className="auth-container">
       <div className="auth-card">
         <div className="auth-header">
-          <div className="auth-logo"><img 
-           src="/images/logo.jpg" 
-          alt="EliteDrive Logo" 
-          className="auth-logo" 
-    /></div>
+          <div className="auth-logo">
+            <img 
+              src="/images/logo.jpg" 
+              alt="EliteDrive Logo" 
+              className="auth-logo" 
+            />
+          </div>
           <h2>Тіркелу</h2>
           <p>EliteDrive автокөлік жалдау қызметіне қосылыңыз</p>
         </div>
@@ -106,7 +108,7 @@ const Register = ({ onSwitchToLogin, onRegisterSuccess }) => {
               value={formData.email}
               onChange={handleChange}
               required
-              placeholder="Еmail енгізіңіз"
+              placeholder="Email енгізіңіз"
             />
           </div>
 
@@ -170,7 +172,7 @@ const Register = ({ onSwitchToLogin, onRegisterSuccess }) => {
 
         <div className="auth-footer">
           <p className="text-center mb-3">
-            Аккаунтыңыз барма?{' '}
+            Аккаунтыңыз бар ма?{' '}
             <button 
               className="auth-switch-btn" 
               onClick={onSwitchToLogin}
@@ -182,7 +184,7 @@ const Register = ({ onSwitchToLogin, onRegisterSuccess }) => {
           <div className="demo-credentials">
             <h6>💡 Жылдам бастау</h6>
             <small>
-             Тіркелгеннен кейін сіз бірден біздің премиум флотымыздан автокөліктерді шолуды және жалға алуды бастай аласыз.
+              Тіркелгеннен кейін сіз бірден біздің премиум флотымыздан автокөліктерді шолуды және жалға алуды бастай аласыз.
             </small>
           </div>
         </div>

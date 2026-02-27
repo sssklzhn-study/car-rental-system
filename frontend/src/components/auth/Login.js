@@ -1,169 +1,6 @@
-// import React, { useState } from 'react';
-// import { useAuth } from '../../contexts/AuthContext';
-// import { customerAPI } from '../../services/api';
-// import '../../styles/components/Auth.css';
-
-// const Login = ({ onSwitchToRegister }) => {
-//   const [formData, setFormData] = useState({
-//     email: '',
-//     password: ''
-//   });
-//   const [loading, setLoading] = useState(false);
-//   const [error, setError] = useState('');
-//   const { login } = useAuth();
-
-//   const handleChange = (e) => {
-//     setFormData({
-//       ...formData,
-//       [e.target.name]: e.target.value
-//     });
-//   };
-
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
-//     setLoading(true);
-//     setError('');
-
-//     try {
-//       if (formData.email === 'admin@carrental.com' && formData.password === 'admin123') {
-//         login({
-//           id: 'admin',
-//           email: 'admin@carrental.com',
-//           name: 'Administrator',
-//           role: 'admin'
-//         });
-//         return;
-//       }
-//       try {
-//         const response = await customerAPI.getByEmail(formData.email);
-//         if (response.data) {
-//           login({
-//             id: response.data.id,
-//             email: response.data.email,
-//             name: response.data.name,
-//             role: 'customer'
-//           });
-//         } else {
-//           setError('Invalid credentials - customer not found');
-//         }
-//       } catch (customerError) {
-//         try {
-//           const allCustomers = await customerAPI.getAll();
-//           const customer = allCustomers.data.find(c => c.email === formData.email);
-//           if (customer) {
-//             login({
-//               id: customer.id,
-//               email: customer.email,
-//               name: customer.name,
-//               role: 'customer'
-//             });
-//           } else {
-//             setError('Invalid credentials');
-//           }
-//         } catch (fallbackError) {
-//           setError('Invalid credentials');
-//         }
-//       }
-//     } catch (err) {
-//       setError('Login failed. Please check your credentials.');
-//       console.error('Login error:', err);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   return (
-//     <div className="auth-container">
-//       <div className="auth-card">
-//         <div className="auth-header">
-//           <div className="auth-logo"><img 
-//            src="/images/logo.jpg" 
-//           alt="EliteDrive Logo" 
-//           className="auth-logo" 
-//     /></div>
-//           <h2>Қош келдіңіз</h2>
-//           <p>Аккаунтыңызға кіріңіз</p>
-//         </div>
-        
-//         <form onSubmit={handleSubmit} className="auth-form">
-//           {error && (
-//             <div className="error-message">
-//               {error}
-//             </div>
-//           )}
-          
-//           <div className="form-group-elitedrive">
-//             <label htmlFor="email" className="form-label-elitedrive">Email</label>
-//             <input
-//               type="email"
-//               className="form-control-elitedrive"
-//               id="email"
-//               name="email"
-//               value={formData.email}
-//               onChange={handleChange}
-//               required
-//               placeholder="Еmail енгізіңіз"
-//             />
-//           </div>
-          
-//           <div className="form-group-elitedrive">
-//             <label htmlFor="password" className="form-label-elitedrive">Құпия сөз</label>
-//             <input
-//               type="password"
-//               className="form-control-elitedrive"
-//               id="password"
-//               name="password"
-//               value={formData.password}
-//               onChange={handleChange}
-//               required
-//               placeholder="Құпия сөзді енгізіңіз"
-//             />
-//           </div>
-
-//           <button 
-//             type="submit" 
-//             className="auth-btn"
-//             disabled={loading}
-//           >
-//             {loading ? (
-//               <div className="auth-btn-loading">
-//                 <div className="spinner-auth"></div>
-//                 Кіру...
-//               </div>
-//             ) : (
-//               'Кіру'
-//             )}
-//           </button>
-//         </form>
-
-//         <div className="auth-footer">
-//           <p className="text-center mb-3">
-//             Аккаунт жоқ па?{' '}
-//             <button 
-//               className="auth-switch-btn" 
-//               onClick={onSwitchToRegister}
-//             >
-//               Тіркелу
-//             </button>
-//           </p>
-          
-//           <div className="demo-credentials">
-//             <h6>🔐 Демо тіркелу деректері</h6>
-//             <small>
-//               <strong>Админ:</strong> admin@carrental.com / admin123<br />
-//               <strong>Тұтынушы:</strong> Алдымен тіркеліңіз, содан кейін электрондық поштаңызды пайдаланыңыз
-//             </small>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Login;
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
-import { customerAPI, authAPI } from '../../services/api';
+import { authAPI } from '../../services/api';
 import '../../styles/components/Auth.css';
 
 const Login = ({ onSwitchToRegister }) => {
@@ -173,7 +10,7 @@ const Login = ({ onSwitchToRegister }) => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [resetStep, setResetStep] = useState('login'); // 'login', 'forgot', 'verify', 'newPassword'
+  const [resetStep, setResetStep] = useState('login');
   const [resetData, setResetData] = useState({
     email: '',
     code: '',
@@ -203,6 +40,7 @@ const Login = ({ onSwitchToRegister }) => {
     setError('');
 
     try {
+      // Admin login
       if (formData.email === 'admin@carrental.com' && formData.password === 'admin123') {
         login({
           id: 'admin',
@@ -213,24 +51,20 @@ const Login = ({ onSwitchToRegister }) => {
         return;
       }
       
-      try {
-        const response = await customerAPI.getByEmail(formData.email);
-        if (response.data && response.data.password === formData.password) {
-          login({
-            id: response.data.id,
-            email: response.data.email,
-            name: response.data.name,
-            role: 'customer'
-          });
-        } else {
-          setError('Қате email немесе құпия сөз');
-        }
-      } catch (error) {
-        setError('Қате email немесе құпия сөз');
+      // Customer login using authAPI
+      const response = await authAPI.login({
+        email: formData.email,
+        password: formData.password
+      });
+      
+      if (response.data && response.data.success) {
+        login(response.data.user);
+      } else {
+        setError(response.data?.message || 'Қате email немесе құпия сөз');
       }
     } catch (err) {
-      setError('Кіру кезінде қате орын алды.');
       console.error('Login error:', err);
+      setError(err.response?.data?.message || 'Қате email немесе құпия сөз');
     } finally {
       setLoading(false);
     }
@@ -331,7 +165,7 @@ const Login = ({ onSwitchToRegister }) => {
             value={formData.email}
             onChange={handleChange}
             required
-            placeholder="Еmail енгізіңіз"
+            placeholder="Email енгізіңіз"
           />
         </div>
         
@@ -385,13 +219,7 @@ const Login = ({ onSwitchToRegister }) => {
           </button>
         </p>
         
-        <div className="demo-credentials">
-          <h6>🔐 Демо тіркелу деректері</h6>
-          <small>
-            <strong>Админ:</strong> admin@carrental.com / admin123<br />
-            <strong>Тұтынушы:</strong> Алдымен тіркеліңіз, содан кейін электрондық поштаңызды пайдаланыңыз
-          </small>
-        </div>
+       
       </div>
     </>
   );
@@ -420,7 +248,7 @@ const Login = ({ onSwitchToRegister }) => {
             value={resetData.email}
             onChange={handleResetChange}
             required
-            placeholder="Еmail енгізіңіз"
+            placeholder="Email енгізіңіз"
           />
         </div>
 

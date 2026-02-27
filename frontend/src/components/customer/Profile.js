@@ -177,12 +177,7 @@ const Profile = ({ onNavigate }) => {
             </div>
           </div>
           <div className="header-actions">
-            <button 
-              className={`action-btn ${editing ? 'secondary' : 'primary'}`}
-              onClick={editing ? handleCancel : handleEdit}
-            >
-              {editing ? '✕ Бас тарту' : 'Профильді өңдеу'}
-            </button>
+            
           </div>
         </div>
       </div>
@@ -292,12 +287,7 @@ const Profile = ({ onNavigate }) => {
               >
                 Жалға алу тарихы
               </button>
-              <button 
-                className={`tab ${activeTab === 'settings' ? 'active' : ''}`}
-                onClick={() => setActiveTab('settings')}
-              >
-                Баптаулар
-              </button>
+             
             </div>
 
             {/* Tab Content */}
@@ -518,7 +508,7 @@ const Profile = ({ onNavigate }) => {
                 </div>
               )}
 
-              {/* Settings Tab */}
+              {/* Settings Tab
               {activeTab === 'settings' && (
                 <div className="tab-pane">
                   <h3>Хабарландыру баптаулары</h3>
@@ -570,7 +560,7 @@ const Profile = ({ onNavigate }) => {
                     <button className="action-btn secondary">Әдепкіге қайтару</button>
                   </div>
                 </div>
-              )}
+              )} */}
             </div>
           </div>
         </div>

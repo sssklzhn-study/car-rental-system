@@ -14,11 +14,11 @@ const Footer = () => {
               Сәнді және сенімді автокөлік жалдау бойынша сіздің премиум серіктесіңіз. 
               Біздің ерекше флотымыз бен қызметімізбен саяхатта болыңыз.
             </p>
-            <div className="social-links-elitedrive">
+            {/* <div className="social-links-elitedrive">
               <span className="text-light me-3">📘 Facebook</span>
               <span className="text-light me-3">🐦 Twitter</span>
               <span className="text-light">📷 Instagram</span>
-            </div>
+            </div> */}
           </div>
           
           <div className="col-lg-2 col-md-6 mb-4">

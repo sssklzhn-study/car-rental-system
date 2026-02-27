@@ -1,4 +1,4 @@
-/* Layout.css */
+/* Layout.css
 .sidebar-elitedrive {
   position: fixed;
   top: 0;
@@ -87,7 +87,7 @@
 }
 
 /* Custom scrollbar for sidebar */
-.sidebar-elitedrive::-webkit-scrollbar {
+/* .sidebar-elitedrive::-webkit-scrollbar {
   width: 6px;
 }
 
@@ -102,4 +102,335 @@
 
 .sidebar-elitedrive::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
+} */ 
+
+/* Layout.css - EliteDrive Car Rental System */
+/* ===== ROOT VARIABLES ===== */
+:root {
+    --elite-primary: #0052cc; /* Более глубокий, надежный синий */
+    --elite-primary-light: rgba(0, 82, 204, 0.08);
+    --elite-secondary: #6c757d;
+    --elite-light: #f8f9fa;
+    --elite-white: #ffffff;
+    --elite-border: #eaeef2;
+    --elite-success: #28a745;
+    --elite-text: #2d3748;
+    --elite-text-light: #718096;
+    --elite-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --elite-shadow-hover: 0 8px 24px rgba(0, 82, 204, 0.12);
+    --elite-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --elite-radius: 12px;
+    --sidebar-width: 260px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar-elitedrive {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    z-index: 1000;
+    background: var(--elite-white);
+    box-shadow: var(--elite-shadow);
+    border-right: 1px solid var(--elite-border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transition: var(--elite-transition);
+}
+
+/* Логотип и брендинг */
+.sidebar-header-elitedrive {
+    padding: 1.75rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--elite-border);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.brand-elitedrive {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--elite-text);
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--elite-primary) 0%, #0066ff 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(0, 82, 204, 0.2);
+}
+
+.brand-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, var(--elite-primary), #0066ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Информация о пользователе */
+.sidebar-user-info-elitedrive {
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid var(--elite-border);
+    margin-bottom: 0.5rem;
+}
+
+.user-avatar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-user-avatar-elitedrive {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #f0f7ff 0%, #e1eeff 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--elite-primary);
+    font-size: 1.75rem;
+    font-weight: 600;
+    border: 3px solid var(--elite-white);
+    box-shadow: 0 0 0 2px var(--elite-primary-light), 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.user-details {
+    text-align: center;
+}
+
+.user-name {
+    font-weight: 700;
+    color: var(--elite-text);
+    margin-bottom: 0.125rem;
+    font-size: 1.05rem;
+}
+
+.user-role {
+    font-size: 0.8rem;
+    color: var(--elite-text-light);
+    background: var(--elite-light);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Навигация */
+.sidebar-nav-elitedrive {
+    flex-grow: 1;
+    padding: 0 0.75rem 1.5rem;
+}
+
+.sidebar-heading-elitedrive {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--elite-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-elitedrive .nav-link {
+    font-weight: 500;
+    color: var(--elite-text);
+    padding: 0.85rem 1rem;
+    border-radius: var(--elite-radius);
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: var(--elite-transition);
+    position: relative;
+    border: none;
+    background: transparent;
+    text-align: left;
+    width: 100%;
+}
+
+.sidebar-elitedrive .nav-link:hover {
+    color: var(--elite-primary);
+    background-color: var(--elite-primary-light);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 82, 204, 0.1);
+}
+
+.sidebar-elitedrive .nav-link.active {
+    color: var(--elite-primary);
+    background-color: var(--elite-primary-light);
+    font-weight: 600;
+}
+
+.sidebar-elitedrive .nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: -0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 60%;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--elite-primary), #0066ff);
+    border-radius: 0 4px 4px 0;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+.main-content-elitedrive {
+    margin-left: var(--sidebar-width);
+    padding: 2rem 2.5rem;
+    background-color: #fafcff; /* Очень светлый оттенок с синим подтоном */
+    min-height: 100vh;
+    transition: var(--elite-transition);
+}
+
+/* Верхняя панель страницы (можно добавить в разметку) */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--elite-border);
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--elite-text);
+    margin: 0;
+}
+
+.page-title span {
+    color: var(--elite-primary);
+}
+
+.content-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 991.98px) {
+    .sidebar-elitedrive {
+        transform: translateX(-100%);
+    }
+
+    .sidebar-elitedrive.mobile-open {
+        transform: translateX(0);
+    }
+
+    .main-content-elitedrive {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    /* Кнопка для открытия меню на мобильных (нужно добавить в верстку) */
+    .mobile-menu-toggle {
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 1010;
+        background: var(--elite-white);
+        border: none;
+        border-radius: 10px;
+        width: 44px;
+        height: 44px;
+        box-shadow: var(--elite-shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--elite-primary);
+        font-size: 1.5rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .mobile-menu-toggle {
+        display: none;
+    }
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+.sidebar-elitedrive::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-elitedrive::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-elitedrive::-webkit-scrollbar-thumb {
+    background: #c5d5e6;
+    border-radius: 10px;
+}
+
+.sidebar-elitedrive::-webkit-scrollbar-thumb:hover {
+    background: #a8c0e0;
+}
+
+/* ===== MICRO-INTERACTIONS & STATES ===== */
+.nav-badge {
+    margin-left: auto;
+    background: var(--elite-success);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Эффект для кнопок в контенте */
+.elite-btn-primary {
+    background: linear-gradient(to right, var(--elite-primary), #0066ff);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--elite-transition);
+    box-shadow: 0 2px 10px rgba(0, 82, 204, 0.2);
+}
+
+.elite-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elite-shadow-hover);
+}
+
+/* Карточки в основном контенте (пример) */
+.elite-card {
+    background: var(--elite-white);
+    border-radius: var(--elite-radius);
+    padding: 1.5rem;
+    box-shadow: var(--elite-shadow);
+    border: 1px solid var(--elite-border);
+    transition: var(--elite-transition);
+    margin-bottom: 1.5rem;
+}
+
+.elite-card:hover {
+    box-shadow: var(--elite-shadow-hover);
+    border-color: rgba(0, 82, 204, 0.2);
 }
